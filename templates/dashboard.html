@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Classroom Energy Saver - Live Dashboard{% endblock %}
+
+{% block header_title %}Live IoT Dashboard{% endblock %}
+{% block header_subtitle %}Real-time sensor telemetry and classroom automation monitoring{% endblock %}
+
+{% block content %}
+<!-- Telemetry Widgets -->
+<div class="dashboard-grid">
+    <!-- Occupancy Sensor -->
+    <div class="glass-card telemetry-card">
+        <div class="telemetry-header">
+            <span class="telemetry-title">Room Occupancy</span>
+            <i class="fa-solid fa-person-walking telemetry-icon" id="motion-icon"></i>
+        </div>
+        <div class="telemetry-value" id="occupancy-val">--</div>
+        <div class="telemetry-footer" id="occupancy-timer">
+            <i class="fa-solid fa-clock"></i> No motion detected
+        </div>
+    </div>
+    
+    <!-- Environment Info -->
+    <div class="glass-card telemetry-card">
+        <div class="telemetry-header">
+            <span class="telemetry-title">Climate (DHT11)</span>
+            <i class="fa-solid fa-thermometer telemetry-icon"></i>
+        </div>
+        <div class="telemetry-value" style="display: flex; align-items: baseline; gap: 0.5rem;">
+            <span id="temp-val">--</span><span style="font-size: 1.25rem; font-weight: 500;">°C</span>
+            <span id="humidity-val" style="font-size: 1.25rem; font-weight: 600; color: var(--text-muted); margin-left: 0.5rem;">(--%)</span>
+        </div>
+        <div class="telemetry-footer">
+            <i class="fa-solid fa-droplet"></i> Relative Humidity
+        </div>
+    </div>
+    
+    <!-- Device Controls -->
+    <div class="glass-card telemetry-card">
+        <div class="telemetry-header">
+            <span class="telemetry-title">Appliance Status</span>
+            <i class="fa-solid fa-toggle-on telemetry-icon"></i>
+        </div>
+        <div style="display: flex; gap: 1rem; margin: 0.5rem 0;">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 0.25rem;">
+                <i class="fa-regular fa-lightbulb" id="bulb-state-icon" style="font-size: 1.5rem; color: var(--text-muted); transition: all 0.3s;"></i>
+                <span class="device-status-pill off" id="bulb-status-text">Light OFF</span>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 0.25rem;">
+                <i class="fa-solid fa-fan" id="fan-state-icon" style="font-size: 1.5rem; color: var(--text-muted); transition: all 0.3s;"></i>
+                <span class="device-status-pill off" id="fan-status-text">Fan OFF</span>
+            </div>
+        </div>
+        <div class="telemetry-footer" id="saving-reason">
+            <i class="fa-solid fa-info-circle"></i> Standing by
+        </div>
+    </div>
+    
+    <!-- Energy Saved Card -->
+    <div class="glass-card telemetry-card">
+        <div class="telemetry-header">
+            <span class="telemetry-title">Energy Conserved</span>
+            <i class="fa-solid fa-gauge-high telemetry-icon"></i>
+        </div>
+        <div class="telemetry-value" id="energy-saved-val">-- kWh</div>
+        <div class="telemetry-footer" style="color: var(--color-on);" id="energy-percentage">
+            <i class="fa-solid fa-arrow-trend-up"></i> Saving power
+        </div>
+    </div>
+</div>
+
+<!-- Main Section: Charts and Simulation Panel -->
+<div class="charts-grid">
+    <!-- Telemetry Charts -->
+    <div class="glass-card chart-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h3 style="font-size: 1.1rem; font-weight: 600;">Energy Consumed vs. Saved (7-Day Overview)</h3>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">Units in kWh</div>
+        </div>
+        <div class="chart-container">
+            <canvas id="energyChart"></canvas>
+        </div>
+    </div>
+    
+    <!-- Simulation Control Panel -->
+    <div class="glass-card simulator-panel">
+        <h3 style="font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fa-solid fa-sliders" style="color: var(--accent);"></i> Demonstration Panel
+        </h3>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: -0.5rem;">
+            Adjust classroom sensor parameters to simulate hardware triggers.
+        </p>
+        
+        <div class="simulator-controls">
+            <!-- Auto / Manual Toggle -->
+            <div class="control-group">
+                <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(15, 76, 129, 0.05); padding: 0.6rem 0.85rem; border-radius: 8px;">
+                    <span style="font-size: 0.85rem; font-weight: 600;">Autopilot Activity Simulator</span>
+                    <button class="btn" id="btn-toggle-auto" style="padding: 0.35rem 0.75rem; font-size: 0.75rem; border-radius: 6px; background: var(--primary); color: white;"></button>
+                </div>
+            </div>
+            
+            <!-- Force PIR Trigger -->
+            <div class="control-group">
+                <label>PIR Motion Sensor</label>
+                <button class="btn btn-secondary" id="btn-trigger-motion" style="width: 100%; justify-content: center; font-size: 0.85rem; padding: 0.65rem;">
+                    <i class="fa-solid fa-person-walking"></i> Trigger Motion (15s)
+                </button>
+            </div>
+            
+            <!-- Temperature Slider -->
+            <div class="control-group">
+                <label>Ambient Temperature (DHT11 Simulation)</label>
+                <div class="slider-container">
+                    <input type="range" id="slider-temp" min="18" max="35" step="0.5" value="24">
+                    <span class="slider-val" id="val-temp">24.0°C</span>
+                </div>
+                <div style="font-size: 0.7rem; color: var(--text-muted);">
+                    Note: Fans activate only if Temperature &ge; <span id="threshold-text">--</span>°C
+                </div>
+            </div>
+            
+            <!-- Motion Cooldown Timeout -->
+            <div class="control-group">
+                <label>Motion Shutdown Delay (Seconds)</label>
+                <div class="slider-container">
+                    <input type="range" id="slider-timeout" min="5" max="60" step="5" value="10">
+                    <span class="slider-val" id="val-timeout">10s</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom Section: Telemetry Packets Log console -->
+<div class="glass-card console-card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+        <h3 style="font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fa-solid fa-terminal"></i> ESP8266 Live Serial Monitor
+        </h3>
+        <span class="device-status-pill on" style="font-size: 0.7rem; padding: 0.15rem 0.5rem;">PORT COM3 ACTIVE</span>
+    </div>
+    <div class="console-output" id="serial-console">
+        <div class="console-line">SYSTEM INITIALIZING... Connecting to WiFi "Classroom_IoT_Net"...</div>
+        <div class="console-line">WIFI CONNECTED. IP address: 192.168.1.45</div>
+        <div class="console-line">HTTP Server initialized. Waiting for REST commands / sensor triggers...</div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

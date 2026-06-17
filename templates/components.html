@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Classroom Energy Saver - Hardware Components{% endblock %}
+
+{% block header_title %}Hardware Components{% endblock %}
+{% block header_subtitle %}Core IoT components and sensors used in the physical hardware layer{% endblock %}
+
+{% block content %}
+<div class="components-grid">
+    <!-- ESP8266 NodeMCU -->
+    <div class="glass-card component-card">
+        <div class="component-img-container">
+            <!-- Inline SVG representing NodeMCU -->
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <rect x="25" y="15" width="70" height="90" rx="4" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                <!-- Wifi Chip -->
+                <rect x="40" y="25" width="40" height="30" rx="2" fill="#94a3b8" />
+                <path d="M 45 35 L 75 35 M 45 40 L 75 40 M 45 45 L 75 45" stroke="#475569" stroke-width="1.5"/>
+                <rect x="53" y="20" width="14" height="6" fill="#f1f5f9" opacity="0.8"/>
+                <!-- Pins -->
+                <rect x="20" y="25" width="5" height="70" fill="#475569" />
+                <rect x="95" y="25" width="5" height="70" fill="#475569" />
+                <!-- USB Port -->
+                <rect x="50" y="105" width="20" height="6" fill="#cbd5e1" />
+                <!-- LED indicator -->
+                <circle cx="85" cy="90" r="2.5" fill="#38bdf8"/>
+            </svg>
+        </div>
+        <div class="component-details">
+            <h3 class="component-title">ESP8266 NodeMCU</h3>
+            <p class="component-desc">
+                An open-source firmware and development kit that helps build IoT prototypes. It features an integrated Tensilica 32-bit MCU, built-in Wi-Fi support, and GPIO pins for connecting sensors and actuators.
+            </p>
+            <ul class="component-specs">
+                <li><span>Microcontroller</span> <span>Tensilica L106 32-bit</span></li>
+                <li><span>Operating Voltage</span> <span>3.3V (USB powered 5V)</span></li>
+                <li><span>Wi-Fi Frequency</span> <span>2.4 GHz (802.11 b/g/n)</span></li>
+                <li><span>Digital I/O Pins</span> <span>17 GPIOs</span></li>
+                <li><span>ADC Pin</span> <span>1 (10-bit resolution)</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- PIR Motion Sensor -->
+    <div class="glass-card component-card">
+        <div class="component-img-container">
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <!-- Circuit Board -->
+                <rect x="20" y="45" width="80" height="50" rx="3" fill="#047857" stroke="#065f46" stroke-width="2"/>
+                <!-- Fresnel Dome -->
+                <path d="M 35 45 A 25 25 0 0 1 85 45 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+                <path d="M 40 45 A 20 20 0 0 1 80 45" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+                <path d="M 48 45 A 12 12 0 0 1 72 45" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+                <!-- Adjustment Knobs -->
+                <circle cx="45" cy="80" r="6" fill="#eab308" />
+                <circle cx="75" cy="80" r="6" fill="#eab308" />
+                <line x1="45" y1="76" x2="45" y2="84" stroke="#475569" stroke-width="1.5" />
+                <line x1="75" y1="76" x2="75" y2="84" stroke="#475569" stroke-width="1.5" />
+            </svg>
+        </div>
+        <div class="component-details">
+            <h3 class="component-title">PIR Motion Sensor (HC-SR501)</h3>
+            <p class="component-desc">
+                A Passive Infrared (PIR) sensor that measures infrared light radiating from objects in its field of view. When a human walks into the range, it detects the temperature differential and signals the controller.
+            </p>
+            <ul class="component-specs">
+                <li><span>Voltage Range</span> <span>4.5V - 20V DC</span></li>
+                <li><span>Output Level</span> <span>High 3.3V / Low 0V</span></li>
+                <li><span>Detection Range</span> <span>3 to 7 meters (Adjustable)</span></li>
+                <li><span>Delay Time</span> <span>5s - 200s (Adjustable)</span></li>
+                <li><span>Blockade Time</span> <span>2.5 seconds</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- DHT11 Temp/Humidity Sensor -->
+    <div class="glass-card component-card">
+        <div class="component-img-container">
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <!-- Sensor Body -->
+                <rect x="35" y="20" width="50" height="70" rx="3" fill="#0284c7" stroke="#0369a1" stroke-width="2"/>
+                <!-- Grid Lines -->
+                <line x1="42" y1="30" x2="78" y2="30" stroke="#f1f5f9" stroke-width="2"/>
+                <line x1="42" y1="40" x2="78" y2="40" stroke="#f1f5f9" stroke-width="2"/>
+                <line x1="42" y1="50" x2="78" y2="50" stroke="#f1f5f9" stroke-width="2"/>
+                <line x1="42" y1="60" x2="78" y2="60" stroke="#f1f5f9" stroke-width="2"/>
+                <line x1="42" y1="70" x2="78" y2="70" stroke="#f1f5f9" stroke-width="2"/>
+                <line x1="50" y1="20" x2="50" y2="80" stroke="#f1f5f9" stroke-width="1.5"/>
+                <line x1="60" y1="20" x2="60" y2="80" stroke="#f1f5f9" stroke-width="1.5"/>
+                <line x1="70" y1="20" x2="70" y2="80" stroke="#f1f5f9" stroke-width="1.5"/>
+                <!-- Connector Pins -->
+                <line x1="45" y1="90" x2="45" y2="105" stroke="#94a3b8" stroke-width="2.5" />
+                <line x1="55" y1="90" x2="55" y2="105" stroke="#94a3b8" stroke-width="2.5" />
+                <line x1="65" y1="90" x2="65" y2="105" stroke="#94a3b8" stroke-width="2.5" />
+                <line x1="75" y1="90" x2="75" y2="105" stroke="#94a3b8" stroke-width="2.5" />
+            </svg>
+        </div>
+        <div class="component-details">
+            <h3 class="component-title">DHT11 Sensor</h3>
+            <p class="component-desc">
+                A basic, ultra low-cost digital temperature and humidity sensor. It uses a capacitive humidity sensor and a thermistor to measure the surrounding air, outputting a digital signal on the data pin.
+            </p>
+            <ul class="component-specs">
+                <li><span>Temperature Range</span> <span>0°C to 50°C (&plusmn;2°C)</span></li>
+                <li><span>Humidity Range</span> <span>20% to 90% RH (&plusmn;5%)</span></li>
+                <li><span>Operating Voltage</span> <span>3V to 5.5V</span></li>
+                <li><span>Sampling Period</span> <span>1 second (1 Hz)</span></li>
+                <li><span>Maximum Current</span> <span>2.5 mA (during measurement)</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Relay Module -->
+    <div class="glass-card component-card">
+        <div class="component-img-container">
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <!-- PCB -->
+                <rect x="20" y="20" width="80" height="80" rx="4" fill="#1e3a8a" stroke="#172554" stroke-width="2"/>
+                <!-- Relay Cube -->
+                <rect x="30" y="30" width="60" height="40" rx="2" fill="#0284c7" stroke="#0369a1" stroke-width="1"/>
+                <text x="60" y="55" font-family="Outfit" font-size="8" fill="white" font-weight="bold" text-anchor="middle">5V RELAY</text>
+                <!-- Terminal Blocks -->
+                <rect x="25" y="80" width="22" height="15" fill="#15803d" />
+                <rect x="52" y="80" width="16" height="10" fill="#475569" />
+                <rect x="73" y="80" width="22" height="15" fill="#15803d" />
+                <circle cx="36" cy="87" r="2.5" fill="#cbd5e1" />
+                <circle cx="84" cy="87" r="2.5" fill="#cbd5e1" />
+            </svg>
+        </div>
+        <div class="component-details">
+            <h3 class="component-title">Relay Module (5V SRD-05VDC)</h3>
+            <p class="component-desc">
+                An electromagnetic switch operated by a relatively small electric current that can turn on or off a much larger electric current. It acts as the bridge separating the 3.3V low-power ESP8266 circuit from the 220V grid appliances.
+            </p>
+            <ul class="component-specs">
+                <li><span>Control Voltage</span> <span>5V DC (Active Low/High)</span></li>
+                <li><span>Max Switch Current</span> <span>10A (AC or DC)</span></li>
+                <li><span>Max Switch Voltage</span> <span>250V AC / 30V DC</span></li>
+                <li><span>Contact Structure</span> <span>Single Pole Double Throw (SPDT)</span></li>
+                <li><span>Indicator LEDs</span> <span>Power (Red), Relay State (Green)</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Classroom Lights -->
+    <div class="glass-card component-card">
+        <div class="component-img-container">
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 60 25 C 40 25 35 48 48 64 C 53 70 53 78 53 82 L 67 82 C 67 78 67 70 72 64 C 85 48 80 25 60 25 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="2" opacity="0.8"/>
+                <!-- Metal Base -->
+                <rect x="53" y="82" width="14" height="10" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+                <line x1="53" y1="86" x2="67" y2="86" stroke="#94a3b8"/>
+                <line x1="53" y1="90" x2="67" y2="90" stroke="#94a3b8"/>
+                <path d="M 57 92 L 63 92 C 63 96 57 96 57 92 Z" fill="#64748b"/>
+                <!-- Filament -->
+                <line x1="55" y1="65" x2="58" y2="45" stroke="#ca8a04" stroke-width="1.5"/>
+                <line x1="65" y1="65" x2="62" y2="45" stroke="#ca8a04" stroke-width="1.5"/>
+                <path d="M 58 45 Q 60 40 62 45" fill="none" stroke="#ca8a04" stroke-width="1.5"/>
+            </svg>
+        </div>
+        <div class="component-details">
+            <h3 class="component-title">Smart Light System (Simulated)</h3>
+            <p class="component-desc">
+                Classroom illumination is simulated using energy-efficient LED panels or tubes connected to the relay module. In a real deployment, these represent the primary classroom lighting matrix.
+            </p>
+            <ul class="component-specs">
+                <li><span>Load Type</span> <span>AC Fluorescent/LED Tubes</span></li>
+                <li><span>Simulated Quantity</span> <span>4 Tube Lights per Room</span></li>
+                <li><span>Single Unit Wattage</span> <span>40 Watts</span></li>
+                <li><span>Aggregate Power draw</span> <span>160 Watts (0.16 kW)</span></li>
+                <li><span>Control Line</span> <span>GPIO D1 (Relay Channel 1)</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- DC Fan (Simulation) -->
+    <div class="glass-card component-card">
+        <div class="component-img-container">
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <!-- Base Bracket -->
+                <line x1="60" y1="20" x2="60" y2="50" stroke="#475569" stroke-width="4" />
+                <circle cx="60" cy="55" r="14" fill="#334155" stroke="#1e293b" stroke-width="2" />
+                <!-- Fan Blades -->
+                <path d="M 60 41 Q 40 25 35 41 Q 45 48 60 55" fill="#475569" opacity="0.85"/>
+                <path d="M 60 69 Q 80 85 85 69 Q 75 62 60 55" fill="#475569" opacity="0.85"/>
+                <path d="M 74 55 Q 90 35 74 30 Q 67 40 60 55" fill="#475569" opacity="0.85"/>
+                <path d="M 46 55 Q 30 75 46 80 Q 53 70 60 55" fill="#475569" opacity="0.85"/>
+                <circle cx="60" cy="55" r="4" fill="#cbd5e1" />
+            </svg>
+        </div>
+        <div class="component-details">
+            <h3 class="component-title">Smart Fan System (Simulated)</h3>
+            <p class="component-desc">
+                Classroom ventilation system consisting of ceiling fans. Actuation is intelligently gated: it turns on only when human presence is confirmed and the room temperature exceeds the user-defined comfort index.
+            </p>
+            <ul class="component-specs">
+                <li><span>Load Type</span> <span>AC Ceiling Induction Motors</span></li>
+                <li><span>Simulated Quantity</span> <span>2 Fans per Room</span></li>
+                <li><span>Single Unit Wattage</span> <span>75 Watts</span></li>
+                <li><span>Aggregate Power draw</span> <span>150 Watts (0.15 kW)</span></li>
+                <li><span>Control Line</span> <span>GPIO D2 (Relay Channel 2)</span></li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

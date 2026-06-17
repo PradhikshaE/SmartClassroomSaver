@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Smart Classroom Energy Saver{% endblock %}</title>
+    
+    <!-- Meta Tags for SEO -->
+    <meta name="description" content="Discover Smart Classroom Energy Saver, an IoT-powered system automating lights, fans, and monitoring thermal levels to optimize educational energy efficiency.">
+    <meta name="keywords" content="IoT, Smart Classroom, Energy Saver, ESP8266, DHT11, PIR Sensor, Green Energy, Automation">
+    
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="logo-container">
+            <div class="logo-icon">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+            <div class="logo-text">
+                SmartSaver
+                <span>IoT Energy Systems</span>
+            </div>
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item" id="nav-home">
+                <a href="/">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Overview</span>
+                </a>
+            </li>
+            <li class="nav-item" id="nav-dashboard">
+                <a href="/dashboard">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Live Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item" id="nav-components">
+                <a href="/components">
+                    <i class="fa-solid fa-microchip"></i>
+                    <span>Components</span>
+                </a>
+            </li>
+            <li class="nav-item" id="nav-process">
+                <a href="/process">
+                    <i class="fa-solid fa-gears"></i>
+                    <span>Working Process</span>
+                </a>
+            </li>
+            <li class="nav-item" id="nav-about">
+                <a href="/about">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>About Project</span>
+                </a>
+            </li>
+        </ul>
+        
+        <div class="sidebar-footer">
+            <span style="font-size: 0.8rem; font-weight: 500; color: var(--text-muted);">Dark Mode</span>
+            <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle dark mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+        <header class="main-header">
+            <div class="header-title">
+                <h1>{% block header_title %}Smart Classroom Energy Saver{% endblock %}</h1>
+                <p>{% block header_subtitle %}IoT-based Classroom Power Management & Telemetry{% endblock %}</p>
+            </div>
+            
+            <div class="system-status-badge" id="system-status">
+                <div class="pulse-dot"></div>
+                <span id="system-status-text">ESP8266 Connected</span>
+            </div>
+        </header>
+
+        <main class="content-container">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <!-- Main JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

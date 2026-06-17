@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Classroom Energy Saver - About{% endblock %}
+
+{% block header_title %}About Project{% endblock %}
+{% block header_subtitle %}Project origin, design philosophy, team roster, and future developments{% endblock %}
+
+{% block content %}
+<!-- Main Overview Grid -->
+<div class="about-section">
+    <!-- Problem & Solution -->
+    <div class="glass-card about-card">
+        <h2 class="section-title">Problem Statement</h2>
+        <p>
+            Educational institutions globally experience substantial energy loss due to electricity wastage. Standard classrooms, libraries, and lecture halls are frequently left with lighting and fans running at full capacity when unoccupied.
+        </p>
+        <p>
+            This occurs due to human oversight—students and staff leaving rooms in a hurry without switching off appliances. The resulting "phantom loads" bloat utility bills, wear out expensive lighting fixtures, and increase unnecessary greenhouse gas emissions.
+        </p>
+        
+        <h2 class="section-title" style="margin-top: 1.5rem;">Proposed Solution</h2>
+        <p>
+            The <strong>Smart Classroom Energy Saver</strong> offers a localized, automated IoT solution. By checking classroom occupancy continuously with Passive Infrared (PIR) sensors, lighting matrices are activated strictly on-demand.
+        </p>
+        <p>
+            Furthermore, by integrating a DHT11 temperature sensor, ventilation fans are only switched on when a person is present <em>and</em> the ambient classroom temperature warrants it. Synchronizing these metrics to a database allows administrative oversight and provides telemetry validation of total energy conserved.
+        </p>
+    </div>
+    
+    <!-- Future Enhancements -->
+    <div class="glass-card about-card">
+        <h2 class="section-title">Future Enhancements</h2>
+        <p>
+            We are working to expand the Smart Classroom system with several next-generation features:
+        </p>
+        <ul class="future-list" style="margin-top: 1rem;">
+            <li>
+                <i class="fa-solid fa-sun"></i>
+                <div>
+                    <strong>Ambient Daylight Harvesting</strong>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">
+                        Integrating LDR (Light Dependent Resistor) sensors to dim or turn off artificial lighting when natural sunlight is sufficient.
+                    </p>
+                </div>
+            </li>
+            <li>
+                <i class="fa-solid fa-brain"></i>
+                <div>
+                    <strong>ML Occupancy Forecasting</strong>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">
+                        Applying machine learning models on database logs to predict room usage patterns and pre-cool classrooms before lectures.
+                    </p>
+                </div>
+            </li>
+            <li>
+                <i class="fa-solid fa-network-wired"></i>
+                <div>
+                    <strong>ESP-NOW Mesh Network</strong>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">
+                        Connecting multiple room nodes together using peer-to-peer Wi-Fi protocols for campus-wide coordination and central administration.
+                    </p>
+                </div>
+            </li>
+            <li>
+                <i class="fa-solid fa-circle-nodes"></i>
+                <div>
+                    <strong>PWM Speed Modulation</strong>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">
+                        Moving from binary fan relay controls to dynamic speed variations using PWM triac drivers based on live temperature scales.
+                    </p>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+
+{% endblock %}

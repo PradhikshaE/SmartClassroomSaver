@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Classroom Energy Saver - Working Process{% endblock %}
+
+{% block header_title %}System Working Process{% endblock %}
+{% block header_subtitle %}Sequence of events from physical human detection to automated control and live web telemetry{% endblock %}
+
+{% block content %}
+<div class="glass-card" style="margin-bottom: 2rem; padding: 2rem;">
+    <h2 class="section-title">Architecture Pipeline</h2>
+    <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 2rem;">
+        The system operates in a closed-loop architectural model spanning four distinct layers: 
+        <strong>Sensor Layer</strong> (captures physical attributes), 
+        <strong>Controller Layer</strong> (evaluates logic), 
+        <strong>Application Layer</strong> (persists states & runs logic engines), and 
+        <strong>Presentation Layer</strong> (renders live graphs and consoles).
+    </p>
+
+    <!-- Layer Flowchart -->
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 2rem;">
+        <div style="flex: 1; min-width: 150px; text-align: center; padding: 1rem; background: rgba(58, 134, 255, 0.05); border: 1px solid var(--glass-border); border-radius: 12px;">
+            <i class="fa-solid fa-satellite-dish" style="font-size: 1.5rem; color: var(--accent); margin-bottom: 0.5rem;"></i>
+            <h4 style="font-size: 0.9rem; font-weight: 700;">1. Sensor Layer</h4>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">PIR & DHT11 Sensors</span>
+        </div>
+        <i class="fa-solid fa-arrow-right" style="color: var(--text-muted); font-size: 1.2rem; transform: rotate(0deg);"></i>
+        
+        <div style="flex: 1; min-width: 150px; text-align: center; padding: 1rem; background: rgba(15, 76, 129, 0.05); border: 1px solid var(--glass-border); border-radius: 12px;">
+            <i class="fa-solid fa-microchip" style="font-size: 1.5rem; color: var(--primary); margin-bottom: 0.5rem;"></i>
+            <h4 style="font-size: 0.9rem; font-weight: 700;">2. Controller Layer</h4>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">ESP8266 NodeMCU</span>
+        </div>
+        <i class="fa-solid fa-arrow-right" style="color: var(--text-muted); font-size: 1.2rem;"></i>
+        
+        <div style="flex: 1; min-width: 150px; text-align: center; padding: 1rem; background: rgba(16, 185, 129, 0.05); border: 1px solid var(--glass-border); border-radius: 12px;">
+            <i class="fa-solid fa-database" style="font-size: 1.5rem; color: var(--color-on); margin-bottom: 0.5rem;"></i>
+            <h4 style="font-size: 0.9rem; font-weight: 700;">3. Application Layer</h4>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Flask & SQLite DB</span>
+        </div>
+        <i class="fa-solid fa-arrow-right" style="color: var(--text-muted); font-size: 1.2rem;"></i>
+        
+        <div style="flex: 1; min-width: 150px; text-align: center; padding: 1rem; background: rgba(245, 158, 11, 0.05); border: 1px solid var(--glass-border); border-radius: 12px;">
+            <i class="fa-solid fa-display" style="font-size: 1.5rem; color: var(--color-alert); margin-bottom: 0.5rem;"></i>
+            <h4 style="font-size: 0.9rem; font-weight: 700;">4. Presentation Layer</h4>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">HTML5 / CSS / JS</span>
+        </div>
+    </div>
+</div>
+
+<h2 class="section-title">Step-by-Step Operations</h2>
+<div class="process-timeline">
+    <!-- Step 1 -->
+    <div class="process-step">
+        <div class="step-number">Step 01</div>
+        <h3>PIR Sensor Detects Human Motion</h3>
+        <p>
+            When a student or lecturer enters the classroom, the PIR (Passive Infrared) sensor detects a fluctuation in infrared heat signature within its 120° field of view. It instantly switches its digital signal pin to high (3.3V).
+        </p>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="process-step">
+        <div class="step-number">Step 02</div>
+        <h3>ESP8266 NodeMCU Processes Input</h3>
+        <p>
+            The ESP8266 microcontroller continuously polls the PIR input pin. When a high pulse is registered, the local control script resets the vacancy countdown timer and initiates appliance activation routines.
+        </p>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="process-step">
+        <div class="step-number">Step 03</div>
+        <h3>Relay Module Switches ON Lights & Fans</h3>
+        <p>
+            The controller drives low-voltage lines connected to the electromagnetic relay module. The relay closes the high-voltage 220V grid contact loops, instantly turning on the classroom lights and ceiling fans.
+        </p>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="process-step">
+        <div class="step-number">Step 04</div>
+        <h3>DHT11 Reads Ambient Temperature</h3>
+        <p>
+            The DHT11 sensor tracks the room's temperature and humidity levels. If the ambient temperature falls below the threshold (e.g., 25°C), the controller overrides the fan relay, turning it OFF while keeping lights ON, optimizing power.
+        </p>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="process-step">
+        <div class="step-number">Step 05</div>
+        <h3>Data Synced to Flask API & Database</h3>
+        <p>
+            The ESP8266 logs sensor values and appliance states over the Wi-Fi network to the Python Flask backend. The Flask server records these packets into a local SQLite database and pushes live telemetry events to the Web Dashboard.
+        </p>
+    </div>
+
+    <!-- Step 6 -->
+    <div class="process-step">
+        <div class="step-number">Step 06</div>
+        <h3>Auto-Shutdown on Vacancy</h3>
+        <p>
+            If no motion is registered, the cooldown timer begins. Once the timeout (e.g. 10 minutes) is reached, the ESP8266 cuts power to the relays, shutting down all lights and fans automatically to eliminate energy waste.
+        </p>
+    </div>
+</div>
+{% endblock %}
